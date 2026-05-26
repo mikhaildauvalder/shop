@@ -1,0 +1,17 @@
+{% extends 'shopapp/base.html' %}
+
+{% block title %}
+Update Order
+{% endblock %}
+
+{% block body %}
+<h1>Update Order</h1>
+<form method="post">
+{% csrf_token %}
+    {{ form.as_p }}
+<button type="submit">Update</button>
+</form>
+<div>
+      <a href="{% url 'shop_app:order_detail' pk=object.pk %}">Back to order {{object.pk}}</a></div>
+</div>
+{% endblock %}

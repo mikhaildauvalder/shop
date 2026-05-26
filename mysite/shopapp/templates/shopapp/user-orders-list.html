@@ -1,0 +1,22 @@
+{% extends 'shopapp/base.html' %}
+{% load cache %}
+
+{% block title %}
+    User Orders List
+{% endblock %}
+
+{% block content %}
+    <h1 class="mt-4 mb-3">Заказы пользовтеля {{ selected_user.username }}</h1>
+    {% if orders %}
+        {% cache 100 orders_list owner %}
+        {% for order in orders %}
+            <h2><a href="{% url 'shop_app:order-detail' pk=order.pk %}"> Заказ №{{ order.pk }} </a></h2>
+            <p>Owner: {{order.address}}</p>
+            <p>Promocode: {{order.promocode}}</p>
+            <p>Created at: {{order.created_at}}</p>
+        {% endfor %}
+        {% endcache %}
+    {% else %}
+        <h2>У пользователя заказов пока нет</h2>
+    {% endif %}
+{% endblock %}

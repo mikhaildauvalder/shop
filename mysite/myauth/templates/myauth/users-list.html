@@ -1,0 +1,27 @@
+{% extends 'myauth/base.html' %}
+
+{% block title %}
+    Users list
+{% endblock %}
+
+{% block content %}
+
+{% endblock %}
+
+{% block body %}
+    {% if users %}
+        {% for usr in users %}
+            <h2>{{ usr.username }}</h2>
+            {% if usr.profile.avatar %}
+                <img src="{{usr.profile.avatar.url}}" alt="usr.profile.avatar.name" width="100" height="100">
+            {% else %}
+            <p>No Avatar</p>
+            {% endif %}
+            {% if user.is_superuser or user == usr or user.is_staff%}
+                    <p>
+                        <a href="{% url 'myauth:profile-update' pk=usr.pk %}">Change Profile</a>
+                    </p>
+                {% endif %}
+        {% endfor %}
+    {% endif %}
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends 'shopapp/base.html' %}
+
+{% block content %}
+
+  <h1 class="mt-4 mb-3">Заказы</h1>
+
+  {% if orders %}
+    <div class="row">
+      {% for order in orders %}
+        <div class="col-md-12 mb-4">
+          <div class="card">
+            <div class="card-body">
+              <h2 class="card-title"><a href="{% url 'shop_app:order_detail' pk=order.pk %}">Заказ № {{ forloop.counter }}</a></h2>
+              <p class="card-text">
+                <strong>Адрес:</strong> {{ order.address }}<br>
+                <strong>Промокод:</strong> {{ order.promocode|default:"–" }}<br>
+                <strong>Пользователь:</strong> {{ order.user }}
+              </p>
+
+              {# Список продуктов в этом заказе #}
+              {% if order.products.all %}
+                <p><strong>Товары в заказе:</strong></p>
+                <ul class="list-unstyled">
+                  {% for product in order.products.all %}
+                    <li>
+                      {{ product.name }} &mdash;
+                      {{ product.price|floatformat:"2" }} ₽
+                    </li>
+                  {% endfor %}
+                </ul>
+              {% else %}
+                <p><em>В заказе нет товаров.</em></p>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+<div>
+  <a href="{% url 'shop_app:create_order' %}">Ceate new Order</a>
+</div>
+  {% else %}
+    <p>Нет заказов для отображения.</p>
+  {% endif %}
+
+{% endblock %}

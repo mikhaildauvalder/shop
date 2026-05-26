@@ -1,0 +1,64 @@
+<component name="InspectionProjectProfileManager">
+  <profile version="1.0">
+    <option name="myName" value="Project Default" />
+    <inspection_tool class="PyPackageRequirementsInspection" enabled="true" level="WARNING" enabled_by_default="true">
+      <option name="ignoredPackages">
+        <list>
+          <option value="fastapi" />
+          <option value="uvicorn" />
+          <option value="sqlalchemy" />
+          <option value="pydantic" />
+          <option value="black" />
+          <option value="anyio" />
+          <option value="backports.zstd" />
+          <option value="build" />
+          <option value="CacheControl" />
+          <option value="certifi" />
+          <option value="cffi" />
+          <option value="charset-normalizer" />
+          <option value="cleo" />
+          <option value="crashtest" />
+          <option value="cryptography" />
+          <option value="distlib" />
+          <option value="Django" />
+          <option value="django-rest-framework" />
+          <option value="dulwich" />
+          <option value="fastjsonschema" />
+          <option value="filelock" />
+          <option value="findpython" />
+          <option value="gunicorn" />
+          <option value="h11" />
+          <option value="httpcore" />
+          <option value="httpx" />
+          <option value="idna" />
+          <option value="installer" />
+          <option value="jaraco.classes" />
+          <option value="jaraco.context" />
+          <option value="jaraco.functools" />
+          <option value="jeepney" />
+          <option value="keyring" />
+          <option value="more-itertools" />
+          <option value="msgpack" />
+          <option value="packaging" />
+          <option value="pbs-installer" />
+          <option value="pkginfo" />
+          <option value="platformdirs" />
+          <option value="poetry" />
+          <option value="poetry-core" />
+          <option value="pycparser" />
+          <option value="pyproject_hooks" />
+          <option value="python-discovery" />
+          <option value="RapidFuzz" />
+          <option value="requests" />
+          <option value="requests-toolbelt" />
+          <option value="SecretStorage" />
+          <option value="shellingham" />
+          <option value="tomlkit" />
+          <option value="trove-classifiers" />
+          <option value="urllib3" />
+          <option value="virtualenv" />
+        </list>
+      </option>
+    </inspection_tool>
+  </profile>
+</component>

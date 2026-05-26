@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>
+        {% block tittle %}
+        About Me
+        {% endblock %}
+    </title>
+</head>
+<body>
+{% block content %}
+    <h1>User Info:</h1>
+    <p>Username: {{user.username}}</p>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Change</button>
+    </form>
+<div>
+    {% if user.profile.avatar %}
+    <img src="{{user.profile.avatar.url}}" alt="user.profile.avatar.name" width="100" height="100">
+    {% else %}
+    <p>No Avatar</p>
+    {% endif %}
+</div>
+<p><a href="{% url 'myauth:users-list' %}">Back to list</a></p>
+{% endblock %}
+{% block body %}
+{% endblock %}
+
+</body>
+</html>

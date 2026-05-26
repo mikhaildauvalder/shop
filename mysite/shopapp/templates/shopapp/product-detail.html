@@ -1,0 +1,39 @@
+{% extends 'shopapp/base.html' %}
+{% load i18n %}
+
+{% block title %}
+    {% translate 'Product' %} # {{product.pk}}
+{% endblock %}
+
+{% block body %}
+{% translate 'Product' as product_name %} {{product.name}}
+<div>
+    {% blocktranslate with description=product.description price=product.price discount=product.discount archived=product.archived %}
+    <div>Description: {{ description }}</div>
+    <div>Price: {{ price }}</div>
+    <div>Discount: {{ discount }}</div>
+    <div>Archived: {{ archived }}</div>
+{% endblocktranslate %}
+</div>
+        {% if product.images.all %}
+    {% for img in product.images.all %}
+        {% if img.image %}
+            <img src="{{ img.image.url }}" width="100" height="100">
+        {% endif %}
+    {% endfor %}
+{% endif %}
+    </div>
+</div>
+<div>
+    {% if user.is_authenticated and object.created_by == user %}
+    <a href="{% url 'shop_app:product_update' pk=product.pk %}">{% translate 'Update Product' %}</a>
+    {% endif %}
+</div>
+<div>
+    <a href="{% url 'shop_app:products_list' %}">{% translate 'Back to products list' %}</a>
+</div>
+
+<div>
+    <a href="{% url 'shop_app:product_delete' pk=product.pk %} ">{% translate 'Delete' %}</a>
+</div>
+{% endblock %}

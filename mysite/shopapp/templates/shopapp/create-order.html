@@ -1,0 +1,14 @@
+{% extends 'shopapp/base.html' %}
+
+{% block title %}
+Create Order
+{% endblock %}
+
+{% block body %}
+<h1>Create Order</h1>
+<form method="post">
+{% csrf_token %}
+    {{ form.as_p }}
+<button type="submit">Order</button>
+</form>
+{% endblock %}

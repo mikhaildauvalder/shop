@@ -1,0 +1,47 @@
+{% extends 'shopapp/base.html' %}
+{% load i18n %}
+{% block content %}
+
+  <h1 class="mt-4 mb-3">Товары магазина</h1>
+
+  {% if products %}
+    <div class="row">
+      <h2>
+        {% blocktranslate count products_count=products|length %}
+        Total is one product
+        {% plural %}
+        Total {{products_count}} products
+        {% endblocktranslate %}
+      </h2>
+      {% for product in products %}
+        <div class="col-md-6 col-lg-4 mb-4">
+          <div class="card">
+            <div class="card-body">
+              <h2 class="card-title"><a href="{% url 'shop_app:product_detail' pk=product.pk %}">{{ product.name|title }}</a></h2>
+              <p class="card-text text-muted">
+                {% if product.description %}
+                  {{ product.description|truncatechars:100|default:"Описание отсутствует" }}
+                {% else %}
+                  Описание отсутствует
+                {% endif %}
+              </p>
+              <p class="card-text">
+                <strong>Цена:</strong>
+                {{ product.price|floatformat:"2" }} $
+              </p>
+              <p>Created by: {{ product.created_by }}</p>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+<div>
+  {% if 'shopapp.add_product' in perms %}
+  <a href="{% url 'shop_app:create_product' %}">Ceate new Product</a>
+  {% endif %}
+</div>
+  {% else %}
+    <p>Нет товаров для отображения.</p>
+  {% endif %}
+
+{% endblock %}

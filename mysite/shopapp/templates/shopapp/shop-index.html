@@ -1,0 +1,34 @@
+{% extends 'shopapp/base.html' %}
+
+{% block content %}
+  <h1>Товары магазина</h1>
+
+  {% if products %}
+    <p>Найдено товаров: <strong>{{ products|length }}</strong></p>
+
+    <ul>
+      {% for product in products %}
+        <li>
+          {% if product.is_on_sale %}
+            <span style="color: red;">Распродажа!</span>
+          {% endif %}
+
+          {{ product.name }} &mdash;
+          {{ product.description|default:"Описание отсутствует" }}
+
+          <br>
+          {{ product.description|truncatechars:50 }}
+
+          <br>
+          {{ product.name|title }}
+          &mdash;
+          Цена: {{ product.price|floatformat:2 }} ₽
+        </li>
+      {% endfor %}
+    </ul>
+
+  {% else %}
+    <p>Товаров не найдено.</p>
+  {% endif %}
+
+{% endblock %}

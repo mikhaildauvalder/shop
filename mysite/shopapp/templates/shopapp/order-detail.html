@@ -1,0 +1,25 @@
+{% extends 'shopapp/base.html' %}
+
+{% block title %}
+    Orders # {{order.pk}}
+{% endblock %}
+
+{% block body %}
+Order {{order.id}}
+<div>
+    <div>Address: {{order.address}}</div>
+    <div>Promocode: {{order.promocode}}</div>
+    <div>Created at: {{order.created_at}}</div>
+    <div>User: {{order.user}}</div>
+    <div>Products: {{order.products.all}}</div>
+</div>
+<div>
+</div>
+<div>
+    <a href="{% url 'shop_app:orders_list' %}">Back to orders list</a>
+</div>
+    <a href="{% url 'shop_app:order_update' pk=order.pk %}">Update Order</a>
+<div>
+        <a href="{% url 'shop_app:order_delete' pk=order.pk %}">Delete</a>
+</div>
+{% endblock %}
